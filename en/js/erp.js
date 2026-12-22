@@ -29,11 +29,11 @@
     log(`<b>Screen</b> sent order ${num} with ${qt} ${qt > 1 ? 'products' : 'product'}`); await passa(0, 1);
     log('<b>API</b> checked permission, company and taxes');
     if (erro && itens[0][3]) {
-      await espera(350); nos[1].className = 'er'; log(`<b>${itens[0][0]}</b>: tax code (NCM) 0000.00.00 does not exist. Fix the product and issue it again.`, 'mau'); log('The invoice stopped here, before reaching the tax office.');
+      await espera(350); nos[1].className = 'er'; log(`<b>${itens[0][0]}</b>: tax code (NCM) 0000.00.00 does not exist. Fix the product and issue it again.`, 'mau'); log('Issuing was interrupted before the invoice reached the tax office.');
       bt.disabled = false; bt.textContent = 'Issue invoice'; return;
     }
     await passa(1, 2); log('<b>Database</b> saved the invoice and reserved the stock'); await passa(2, 3);
-    log('<b>Tax office</b> is validating'); await espera(calmo ? 0 : 800); nos[3].className = 'ok'; log('Invoice authorized. Stock was updated and the receivable was created.', 'bom');
+    log('<b>Tax office</b> is validating'); await espera(calmo ? 0 : 800); nos[3].className = 'ok'; log('Invoice authorized. Stock updated and receivable created.', 'bom');
     papel.innerHTML = `<strong>Invoice ${String(++vez).padStart(3, '0')}</strong>Simulation, no tax validity<hr>${itens.filter(i => i[3]).map(i => `<div><span>${i[3]}x ${i[0]}</span><span>${(i[2] * i[3]).toFixed(2)}</span></div>`).join('')}<hr><div><b>Total</b><b>${reais(tot())}</b></div><div class="barras"></div>`;
     papel.style.transform = 'none'; if (!calmo) papel.animate([{ transform: 'translateY(-112%)' }, { transform: 'none' }], { duration: 1500, easing: 'steps(22,end)' });
     num++; $('#pedidoN').textContent = 'Order ' + num; bt.disabled = false; bt.textContent = 'Issue another invoice';

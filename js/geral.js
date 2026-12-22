@@ -46,7 +46,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && topo.classList.cont
 $('.lg').addEventListener('click', e => { const h = $('.topo nav .aqui')?.hash; if (h) e.currentTarget.hash = h; });
 
 /* contato: o assunto já escreve o começo da mensagem */
-const MSG = ['Oi, Gabriel! Vi seu portfólio e quero falar sobre uma vaga de ', 'Oi, Gabriel! Preciso de um projeto para minha empresa. A ideia é ', 'Oi, Gabriel! ']; let as = 0; const tx = $('#texto'); tx.value = MSG[0];
+const MSG = ['Olá, Gabriel! Vi seu portfólio e gostaria de conversar sobre uma vaga de ', 'Olá, Gabriel! Gostaria de conversar sobre um projeto para minha empresa: ', 'Olá, Gabriel! ']; let as = 0; const tx = $('#texto'); tx.value = MSG[0];
 $$('#assuntos button').forEach((b, i, t) => b.onclick = () => { if (MSG.includes(tx.value) || !tx.value.trim()) tx.value = MSG[i]; as = i; t.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); tx.focus({ preventScroll: true }); });
 $('#msg').onsubmit = e => { e.preventDefault(); location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(['Vaga', 'Projeto', 'Contato'][as] + ' pelo portfólio')}&body=${encodeURIComponent(tx.value.trim())}`; avisa('Abrindo seu programa de e-mail'); };
 $('#copiar').onclick = async () => { try { await navigator.clipboard.writeText(EMAIL); avisa('E-mail copiado'); } catch { avisa(EMAIL); } };

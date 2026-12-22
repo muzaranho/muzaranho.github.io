@@ -47,7 +47,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && topo.classList.cont
 $('.lg').addEventListener('click', e => { const h = $('.topo nav .aqui')?.hash; if (h) e.currentTarget.hash = h; });
 
 /* contato: o assunto já escreve o começo da mensagem */
-const MSG = ['Hi Gabriel! I saw your portfolio and would like to talk about a job as ', 'Hi Gabriel! I need a project for my company. The idea is ', 'Hi Gabriel! ']; let as = 0; const tx = $('#texto'); tx.value = MSG[0];
+const MSG = ['Hello Gabriel! I saw your portfolio and would like to talk about a position as ', 'Hello Gabriel! I would like to talk about a project for my company: ', 'Hello Gabriel! ']; let as = 0; const tx = $('#texto'); tx.value = MSG[0];
 $$('#assuntos button').forEach((b, i, t) => b.onclick = () => { if (MSG.includes(tx.value) || !tx.value.trim()) tx.value = MSG[i]; as = i; t.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); tx.focus({ preventScroll: true }); });
 $('#msg').onsubmit = e => { e.preventDefault(); location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(['Job', 'Project', 'Contact'][as] + ' from your portfolio')}&body=${encodeURIComponent(tx.value.trim())}`; avisa('Opening your email app'); };
 $('#copiar').onclick = async () => { try { await navigator.clipboard.writeText(EMAIL); avisa('Email copied'); } catch { avisa(EMAIL); } };

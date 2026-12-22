@@ -3,7 +3,7 @@
   const S = [
     ['techimport', 'TechImport', 'Implantes ortopédicos. Peças em 3D que o visitante gira e desmonta, busca por código e versão em inglês.'],
     ['target', 'Target Performance', 'Preparação automotiva. Um gráfico mostra o ganho de potência de cada estágio.'],
-    ['btech', 'B-Tech Soluções', 'Empresa de TI onde trabalho. Apresenta os serviços, o ERP e leva o visitante ao contato.', 'btechsolucoes.com.br'],
+    ['btech', 'B-Tech Soluções', 'Empresa de TI onde trabalho. Apresentação dos serviços, do ERP e dos canais de contato.', 'btechsolucoes.com.br'],
     ['v8', 'V8 Equipamentos', 'Máquinas para aço. Catálogo com filtro e a linha de produção desenhada etapa por etapa.'],
     ['vistasky', 'VistaSky', 'Monitoramento por drone. Compara a câmera comum com a térmica, em português e inglês.'],
     ['boosthaus', 'Boosthaus', 'Importação de carros clássicos. Site em português e inglês.', 'boosthaus.com.br'],

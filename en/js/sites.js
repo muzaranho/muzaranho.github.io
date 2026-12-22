@@ -4,7 +4,7 @@
   const S = [
     ['techimport', 'TechImport', 'Orthopedic implants. 3D parts that visitors rotate and take apart, search by code and an English version.'],
     ['target', 'Target Performance', 'Car tuning. A chart shows the power gained at each stage.'],
-    ['btech', 'B-Tech Soluções', 'The IT company I work for. It presents the services and the ERP and leads visitors to get in touch.', 'btechsolucoes.com.br'],
+    ['btech', 'B-Tech Soluções', 'The IT company I work for. Presents its services, the ERP and the contact channels.', 'btechsolucoes.com.br'],
     ['v8', 'V8 Equipamentos', 'Steel machinery. A filterable catalog and the production line drawn step by step.'],
     ['vistasky', 'VistaSky', 'Drone monitoring. Compares the regular and thermal cameras, in Portuguese and English.'],
     ['boosthaus', 'Boosthaus', 'Classic car imports. Website in Portuguese and English.', 'boosthaus.com.br'],

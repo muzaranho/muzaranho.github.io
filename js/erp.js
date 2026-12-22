@@ -28,11 +28,11 @@
     log(`<b>Tela</b> enviou o pedido ${num} com ${qt} ${qt > 1 ? 'produtos' : 'produto'}`); await passa(0, 1);
     log('<b>API</b> conferiu permissão, empresa e impostos');
     if (erro && itens[0][3]) {
-      await espera(350); nos[1].className = 'er'; log(`<b>${itens[0][0]}</b>: o NCM 0000.00.00 não existe. Corrija o cadastro do produto e emita de novo.`, 'mau'); log('A nota parou aqui, antes de chegar à Sefaz.');
+      await espera(350); nos[1].className = 'er'; log(`<b>${itens[0][0]}</b>: o NCM 0000.00.00 não existe. Corrija o cadastro do produto e emita novamente.`, 'mau'); log('A emissão foi interrompida antes do envio à Sefaz.');
       bt.disabled = false; bt.textContent = 'Emitir nota'; return;
     }
     await passa(1, 2); log('<b>Banco</b> gravou a nota e reservou o estoque'); await passa(2, 3);
-    log('<b>Sefaz</b> está validando'); await espera(calmo ? 0 : 800); nos[3].className = 'ok'; log('Nota autorizada. O estoque baixou e a conta a receber foi criada.', 'bom');
+    log('<b>Sefaz</b> está validando'); await espera(calmo ? 0 : 800); nos[3].className = 'ok'; log('Nota autorizada. Estoque atualizado e conta a receber criada.', 'bom');
     papel.innerHTML = `<strong>Nota ${String(++vez).padStart(3, '0')}</strong>Simulação, sem valor fiscal<hr>${itens.filter(i => i[3]).map(i => `<div><span>${i[3]}x ${i[0]}</span><span>${(i[2] * i[3]).toFixed(2).replace('.', ',')}</span></div>`).join('')}<hr><div><b>Total</b><b>${reais(tot())}</b></div><div class="barras"></div>`;
     papel.style.transform = 'none'; if (!calmo) papel.animate([{ transform: 'translateY(-112%)' }, { transform: 'none' }], { duration: 1500, easing: 'steps(22,end)' });
     num++; $('#pedidoN').textContent = 'Pedido ' + num; bt.disabled = false; bt.textContent = 'Emitir outra nota';
