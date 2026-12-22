@@ -40,10 +40,6 @@ python -m http.server 4820
 
 Depois, abra `http://localhost:4820`.
 
-## Padrão de commits
-
-O projeto segue o [Conventional Commits](https://www.conventionalcommits.org/pt-br/): `feat` para novidades, `fix` para correções, `docs` para documentação, `style` para formatação e `refactor` para reorganização do código.
-
 ## Direitos
 
 As telas de clientes aparecem como demonstração do trabalho e pertencem às respectivas empresas.
