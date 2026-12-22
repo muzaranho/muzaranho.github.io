@@ -8,7 +8,7 @@ const cor = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const reais = v => v.toLocaleString('en-US', { style: 'currency', currency: 'BRL' });
 const SUAVE = 'cubic-bezier(.2,.8,.2,1)';
 const RAIZ = document.documentElement.lang === 'en' ? '../' : '';
-const EMAIL = ['muzaranhogabriel2702', 'gmail.com'].join('@');
+const EMAIL = ['gemuza.dev', 'gmail.com'].join('@');
 
 function aoVer(el, fn, margem = '0px') { new IntersectionObserver(es => fn(es[es.length - 1].isIntersecting), { rootMargin: margem }).observe(el); }
 function avisa(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(avisa.t); avisa.t = setTimeout(() => a.classList.remove('on'), 2400); }
